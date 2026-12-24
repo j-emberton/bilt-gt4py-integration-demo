@@ -48,7 +48,7 @@ def test_periodic_laplacian_matches_numpy(
     expected = reference_laplacian(values, dx=2.0, dy=1.0)
     np.testing.assert_allclose(result.values, expected.T if reverse_axes else expected)
     assert result.unit == kelvin / meter**2
-    assert result.domain.dims == dimensions
+    assert result.domain.axes == dimensions
     assert result.shape == ordered_values.shape
 
 
@@ -75,4 +75,4 @@ def test_full_field_laplacian_matches_numpy(field_kind: str, reverse_axes: bool)
 
     expected = reference_laplacian(values, dx=2.0, dy=0.75)
     np.testing.assert_allclose(result.values, expected.T if reverse_axes else expected, rtol=1e-11, atol=1e-11)
-    assert result.domain.dims == dimensions
+    assert result.domain.axes == dimensions

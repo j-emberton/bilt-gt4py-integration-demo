@@ -5,7 +5,7 @@ description = "A small Bilt Cartesian-grid model evaluated using GT4Py Next."
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
-    "bilt>=0.3.0",
+    "bilt>=0.6.0rc1",
     "gt4py[next]",
     "numpy>=2.3.2",
 ]
@@ -23,7 +23,7 @@ dev = [
 package = false
 
 [tool.uv.sources]
-bilt = { git = "https://github.com/aviation-impact-accelerator/bilt.git", branch = "main" }
+bilt = { git = "https://github.com/bilt-framework/bilt.git", branch = "main" }
 gt4py = { git = "https://github.com/j-emberton/gt4py.git", branch = "main" }
 
 [tool.pytest.ini_options]

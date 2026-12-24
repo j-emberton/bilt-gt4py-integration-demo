@@ -9,7 +9,7 @@ import struct
 from pathlib import Path
 
 import numpy as np  # noqa: TC002
-from bilt import Quantity, tensor
+from bilt import tensor
 from bilt.units import absolute_celsius, meter, second
 
 from gt4py_adapter import x, y
@@ -170,7 +170,7 @@ def simulate_fields(*, frame_count: int = FRAME_COUNT, steps_per_frame: int = ST
 
     temperature = initial_temperature()
     frames = [temperature.copy()]
-    ambient = Quantity(AMBIENT_TEMPERATURE_C, absolute_celsius)
+    ambient = AMBIENT_TEMPERATURE_C * absolute_celsius
     spacing_x, spacing_y = DX_M * meter, DY_M * meter
     diffusivity = STEEL_DIFFUSIVITY_M2_PER_S * meter**2 / second
     time_step = TIME_STEP_S * second

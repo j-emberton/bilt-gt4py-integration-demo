@@ -1,10 +1,10 @@
 # Bilt + GT4Py integration demo
 
-A small proof of concept combining [Bilt](https://github.com/aviation-impact-accelerator/bilt) with [GT4Py Next](https://github.com/GridTools/gt4py): **Bilt resolves dimensionally checked model relationships; GT4Py executes a numerical stencil.** No changes to Bilt's compiler or a new backend are required.
+A small proof of concept combining [Bilt](https://github.com/bilt-framework/bilt) with [GT4Py Next](https://github.com/GridTools/gt4py): **Bilt resolves dimensionally checked model relationships; GT4Py executes a numerical stencil.** No changes to Bilt's compiler or a new backend are required.
 
 ## Examples
 
-Run with Bilt 0.3.0 and Python 3.15 using [uv](https://docs.astral.sh/uv/):
+Use Python 3.15 and a Rust toolchain to build the locked Bilt 0.6.0rc1 revision. Run the examples with [uv](https://docs.astral.sh/uv/):
 
 ```sh
 uv sync --locked
@@ -54,7 +54,7 @@ This remains a two-dimensional CPU proof of concept, not a general GT4Py backend
 
 ## Validation
 
-Tests compare the GT4Py-computed field against an **independent NumPy finite-difference implementation** over the full grid, including reversed axes, periodic boundaries, uniform and seeded random fields, and the steel-plate initial rate. Tests also check conversion from centimetres/millimetres to metres and the output's physical units. GitHub Actions runs pytest, `bilt check`, Ruff, Pyrefly, ty and prek on macOS and Ubuntu. The system ports use Bilt 0.3.0's `QuantityTensor` annotations for unit-bearing array values, while scalar parameters use `Quantity`.
+Tests compare the GT4Py-computed field against an **independent NumPy finite-difference implementation** over the full grid, including reversed axes, periodic boundaries, uniform and seeded random fields, and the steel-plate initial rate. Tests also check conversion from centimetres/millimetres to metres and the output's physical units. GitHub Actions runs pytest, `bilt check`, Ruff, Pyrefly, ty and prek on macOS and Ubuntu. The system ports use Bilt's `QuantityTensor` annotations for unit-bearing array values, while parameters that accept scalars or tensors use `Quantity`.
 
 ```sh
 uv run pytest -q
@@ -66,4 +66,4 @@ uv run ty check
 uv run prek run --all-files
 ```
 
-Dependencies use Bilt `main` (currently Bilt 0.3.0) and the [Python 3.15 GT4Py fork](https://github.com/j-emberton/gt4py), recorded in `uv.lock`. Run `uv lock --upgrade-package bilt` to refresh the Bilt revision.
+Dependencies use Bilt `main` and the [Python 3.15 GT4Py fork](https://github.com/j-emberton/gt4py), recorded in `uv.lock`. Run `uv lock --upgrade-package bilt` to refresh the Bilt revision.
