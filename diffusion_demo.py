@@ -7,6 +7,7 @@ from bilt import Implementation, Interface, Quantity, QuantityTensor, equation, 
 from bilt.units import kelvin, meter
 from bilt.units.dimensions import LENGTH, TEMPERATURE
 
+from diffusion_preview import face_laplacian, verify_face
 from gt4py_adapter import x, y
 
 Length = Annotated[Quantity, LENGTH]
@@ -105,7 +106,11 @@ def main() -> None:
     expected[2, 2] = expected[2, 4] = 0.25
     expected[1, 3] = expected[3, 3] = 1.0
     np.testing.assert_allclose(result.values, expected)
-    print("Bilt + GT4Py: periodic Laplacian verified")  # noqa: T201
+    np.testing.assert_allclose(result.values, face_laplacian(values, dx=2.0, dy=1.0))
+    if not verify_face():
+        msg = "Could not prove the local transfer properties."
+        raise RuntimeError(msg)
+    print("Bilt and GT4Py agree on the periodic grid. Local monotonicity and balance proven.")  # noqa: T201
 
 
 if __name__ == "__main__":
