@@ -9,19 +9,14 @@ import struct
 from pathlib import Path
 
 import numpy as np  # noqa: TC002
-from bilt import tensor
-from bilt.units import absolute_celsius, meter, second
+from bilt import evaluation_batch
 
-from gt4py_adapter import x, y
 from steel_plate_example import (
     AMBIENT_TEMPERATURE_C,
-    DX_M,
-    DY_M,
     GRID_POINTS,
     HOT_SPOT_RISE_C,
-    STEEL_DIFFUSIVITY_M2_PER_S,
     TIME_STEP_S,
-    HeatPlate,
+    advance,
     initial_temperature,
     plate_implementation,
 )
@@ -170,24 +165,11 @@ def simulate_fields(*, frame_count: int = FRAME_COUNT, steps_per_frame: int = ST
 
     temperature = initial_temperature()
     frames = [temperature.copy()]
-    ambient = AMBIENT_TEMPERATURE_C * absolute_celsius
-    spacing_x, spacing_y = DX_M * meter, DY_M * meter
-    diffusivity = STEEL_DIFFUSIVITY_M2_PER_S * meter**2 / second
-    time_step = TIME_STEP_S * second
-
     # Python advances the simulation clock; Bilt owns the heat equation and Euler update.
-    with plate_implementation:
+    with evaluation_batch(), plate_implementation:
         for _ in range(frame_count - 1):
             for _ in range(steps_per_frame):
-                plate = HeatPlate(
-                    temperature=tensor(temperature, over=(y, x), unit=absolute_celsius),
-                    ambient_temperature=ambient,
-                    dx=spacing_x,
-                    dy=spacing_y,
-                    thermal_diffusivity=diffusivity,
-                    time_step=time_step,
-                )
-                temperature = plate.next_temperature.convert_to(absolute_celsius).values
+                temperature = advance(temperature)
             frames.append(temperature.copy())
 
     return frames

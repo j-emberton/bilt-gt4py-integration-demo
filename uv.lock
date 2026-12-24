@@ -55,12 +55,20 @@ dependencies = [
     { name = "rustworkx" },
 ]
 
+[package.optional-dependencies]
+nonlinear = [
+    { name = "scipy" },
+]
+ode = [
+    { name = "scipy" },
+]
+
 [[package]]
 name = "bilt-gt4py-integration-demo"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "bilt" },
+    { name = "bilt", extra = ["nonlinear", "ode"] },
     { name = "gt4py", extra = ["next"] },
     { name = "numpy" },
 ]
@@ -76,7 +84,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bilt", git = "https://github.com/bilt-framework/bilt.git?branch=main" },
+    { name = "bilt", extras = ["nonlinear", "ode"], git = "https://github.com/bilt-framework/bilt.git?branch=main" },
     { name = "gt4py", extras = ["next"], git = "https://github.com/j-emberton/gt4py.git?branch=main" },
     { name = "numpy", specifier = ">=2.3.2" },
 ]

@@ -5,7 +5,7 @@ description = "A small Bilt Cartesian-grid model evaluated using GT4Py Next."
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
-    "bilt>=0.6.0rc1",
+    "bilt[nonlinear,ode]>=0.6.0rc1",
     "gt4py[next]",
     "numpy>=2.3.2",
 ]
