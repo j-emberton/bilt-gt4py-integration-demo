@@ -41,6 +41,8 @@ jobs:
         run: uv run --no-sync python diffusion_demo.py
       - name: Run steel-plate example
         run: uv run --no-sync python steel_plate_example.py
+      - name: Run inverse plate example
+        run: uv run --no-sync python inverse_plate.py
       - name: Verify reproducible animation
         run: uv run --no-sync python -m scripts.generate_steel_plate_gif --check
       - name: Pre-commit hooks

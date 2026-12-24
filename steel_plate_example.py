@@ -117,14 +117,14 @@ def initial_temperature() -> np.ndarray:
     return AMBIENT_TEMPERATURE_C + HOT_SPOT_RISE_C * np.exp(-distance_squared / (2.0 * HOT_SPOT_WIDTH_M**2))
 
 
-def plate_at(temperature: np.ndarray) -> HeatPlate:
+def plate_at(temperature: np.ndarray, *, diffusivity: float = STEEL_DIFFUSIVITY_M2_PER_S) -> HeatPlate:
     """Build one step with the steel plate's material, spacing and timestep."""
     return HeatPlate(
         temperature=tensor(temperature, over=(y, x), unit=absolute_celsius),
         ambient_temperature=AMBIENT_TEMPERATURE_C * absolute_celsius,
         dx=DX_M * meter,
         dy=DY_M * meter,
-        thermal_diffusivity=STEEL_DIFFUSIVITY_M2_PER_S * meter**2 / second,
+        thermal_diffusivity=diffusivity * meter**2 / second,
         time_step=TIME_STEP_S * second,
     )
 
