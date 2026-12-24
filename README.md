@@ -10,6 +10,7 @@ Use Python 3.15 and a Rust toolchain to build the locked Bilt 0.6.0rc1 revision.
 uv sync --locked
 uv run python diffusion_demo.py
 uv run python steel_plate_example.py
+uv run python inverse_plate.py
 ```
 
 **1. Five-point Laplacian.** [`diffusion_demo.py`](diffusion_demo.py) computes a periodic Laplacian of a single-cell impulse, using unequal grid spacings (`dx=2 m`, `dy=1 m`), a temperature perturbation measured in kelvin, and reversed tensor axes. The expected central value is −2.5, with contributions of +0.25 along x and +1 along y. This provides a simple, exactly checkable numerical result.
@@ -27,6 +28,23 @@ The `HeatPlate` system declares absolute temperature, ambient temperature, lengt
 ![Bilt–GT4Py heat diffusion in a steel plate, showing a central hot spot cooling and spreading over 160 seconds](docs/steel-plate.gif)
 
 The colour scale stays fixed at 20–80 °C. This is a simplified two-dimensional conduction problem with periodic boundaries, no external heat sources and no heat loss. Regenerate the Bilt–GT4Py animation with `uv run python -m scripts.generate_steel_plate_gif` or verify it with `--check`.
+
+**3. Infer the plate's diffusivity.** [`inverse_plate.py`](inverse_plate.py) uses the same `HeatPlate` implementation in both directions. In the forward run we supply `thermal_diffusivity` and ask for `next_temperature`. For inversion we supply the second image and ask for `thermal_diffusivity`. Bilt uses the Euler equation to recover the rate and the GT4Py stencil to compute the Laplacian of the known initial field.
+
+![Calibration on one hot spot and forward prediction on two new hot spots](docs/inverse-plate.svg)
+
+The initial image is exact. The second image is one 0.5 s step later, with independent Gaussian noise of standard deviation 0.01 °C added in the noisy trial (seed 42). The known diffusivity is 1.2 × 10⁻⁵ m²/s.
+
+| Estimate | Exact images (m²/s) | Noisy second image (m²/s) | Held-out RMSE using noisy fit |
+| --- | ---: | ---: | ---: |
+| Centre cell | 1.200000 × 10⁻⁵ | 1.126985 × 10⁻⁵ | 0.044719 °C |
+| Shared across the plate | 1.200000 × 10⁻⁵ | 1.202103 × 10⁻⁵ | 0.001273 °C |
+
+Bilt solves for a value at each cell. Where the Laplacian is nearly zero, even small measurement errors produce extreme estimates. Zero-curvature cells are marked `NaN`. A uniform initial image cannot identify diffusivity.
+
+For homogeneous steel we fit a single coefficient. NumPy computes `sum(L * rate) / sum(L²)` from Bilt's fields, where `L` is the Laplacian. This minimises squared rate errors and gives flat cells zero weight. The estimate assumes a known timestep, grid and initial field. Noise in the initial image would also affect the stencil.
+
+To test prediction, we start again with two hot spots and run the forward model for 40 steps (20 s) without refitting. The target comes from an independent NumPy implementation of the same discretisation with the known diffusivity. This is a synthetic recovery test. The reported errors describe one noise realisation.
 
 ## What the Bilt previews check
 
