@@ -7,7 +7,8 @@ It belongs in this demo, not in Bilt core or a stable integration package.
 import gt4py.next as gtx
 import numpy as np
 from bilt import axis
-from bilt.core._evaluation_context import current_evaluation
+
+from _bilt_axis_order import evaluation_axes
 
 x = axis("x")
 y = axis("y")
@@ -30,7 +31,7 @@ def five_point_laplacian(
 
 def periodic_laplacian(values: np.ndarray, inv_dx2: float, inv_dy2: float) -> np.ndarray:
     """Evaluate a periodic GT4Py stencil and restore the original Bilt axis order."""
-    domain = current_evaluation().canonical_order.axes
+    domain = evaluation_axes()
     spatial_axes = (x, y)
     if len(domain) != len(spatial_axes) or set(domain) != set(spatial_axes):
         msg = "This demonstration only supports an (x, y) Cartesian field."
