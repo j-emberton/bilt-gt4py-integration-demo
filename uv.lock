@@ -47,10 +47,11 @@ wheels = [
 
 [[package]]
 name = "bilt"
-version = "0.3.0"
-source = { git = "https://github.com/aviation-impact-accelerator/bilt.git?branch=main#ccd55f4730723dfbf5869fd76f2b1b02008b307e" }
+version = "0.6.0rc1"
+source = { git = "https://github.com/bilt-framework/bilt.git?branch=main#ead56a2df10a68456ade7ec8f1e10f0cb976d670" }
 dependencies = [
     { name = "networkx" },
+    { name = "numpy" },
     { name = "rustworkx" },
 ]
 
@@ -75,7 +76,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bilt", git = "https://github.com/aviation-impact-accelerator/bilt.git?branch=main" },
+    { name = "bilt", git = "https://github.com/bilt-framework/bilt.git?branch=main" },
     { name = "gt4py", extras = ["next"], git = "https://github.com/j-emberton/gt4py.git?branch=main" },
     { name = "numpy", specifier = ">=2.3.2" },
 ]

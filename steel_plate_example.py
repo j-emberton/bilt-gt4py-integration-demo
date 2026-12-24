@@ -122,7 +122,7 @@ def calculate_plate() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     # The heat equation and timestep are Bilt equations, not NumPy post-processing.
     plate = HeatPlate(
         temperature=tensor(temperature, over=(y, x), unit=absolute_celsius),
-        ambient_temperature=Quantity(AMBIENT_TEMPERATURE_C, absolute_celsius),
+        ambient_temperature=AMBIENT_TEMPERATURE_C * absolute_celsius,
         dx=DX_M * meter,
         dy=DY_M * meter,
         thermal_diffusivity=STEEL_DIFFUSIVITY_M2_PER_S * meter**2 / second,

@@ -6,11 +6,12 @@ It belongs in this demo, not in Bilt core or a stable integration package.
 
 import gt4py.next as gtx
 import numpy as np
-from bilt import dim
-from bilt.core._evaluation_context import current_evaluation
+from bilt import axis
 
-x = dim("x")
-y = dim("y")
+from _bilt_axis_order import evaluation_axes
+
+x = axis("x")
+y = axis("y")
 
 I = gtx.Dimension("I")  # noqa: E741
 J = gtx.Dimension("J")
@@ -30,9 +31,9 @@ def five_point_laplacian(
 
 def periodic_laplacian(values: np.ndarray, inv_dx2: float, inv_dy2: float) -> np.ndarray:
     """Evaluate a periodic GT4Py stencil and restore the original Bilt axis order."""
-    domain = current_evaluation().canonical_order.dims
-    spatial_dims = (x, y)
-    if len(domain) != len(spatial_dims) or set(domain) != set(spatial_dims):
+    domain = evaluation_axes()
+    spatial_axes = (x, y)
+    if len(domain) != len(spatial_axes) or set(domain) != set(spatial_axes):
         msg = "This demonstration only supports an (x, y) Cartesian field."
         raise ValueError(msg)
 
@@ -53,5 +54,5 @@ def periodic_laplacian(values: np.ndarray, inv_dx2: float, inv_dy2: float) -> np
     )
 
     # Return an ordinary aligned array; Bilt wraps it back into a Tensor.
-    from_gt4py = tuple(to_gt4py.index(axis) for axis in range(2))
+    from_gt4py = tuple(to_gt4py.index(i) for i in range(2))
     return np.asarray(output[1:-1, 1:-1].asnumpy()).transpose(from_gt4py)

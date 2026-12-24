@@ -2,7 +2,7 @@
 
 import numpy as np
 import pytest
-from bilt import Quantity, QuantityTensor, tensor
+from bilt import QuantityTensor, tensor
 from bilt.errors import BiltInputDimensionalityError
 from bilt.units import absolute_celsius, absolute_kelvin, kelvin, meter, second
 
@@ -49,7 +49,7 @@ def test_heat_equation_and_step_are_model_relationships() -> None:
     time_step = 0.25
     model = HeatPlate(
         temperature=tensor(temperature, over=(y, x), unit=absolute_celsius),
-        ambient_temperature=Quantity(AMBIENT_TEMPERATURE_C, absolute_celsius),
+        ambient_temperature=AMBIENT_TEMPERATURE_C * absolute_celsius,
         dx=DX_M * meter,
         dy=DY_M * meter,
         thermal_diffusivity=thermal_diffusivity * meter**2 / second,
@@ -81,9 +81,9 @@ def test_heat_equation_and_step_are_model_relationships() -> None:
     )
     assert temperature_rate.unit == kelvin / second
     assert next_temperature.unit == absolute_kelvin
-    assert laplacian.domain.dims == (y, x)
-    assert temperature_rate.domain.dims == (y, x)
-    assert next_temperature.domain.dims == (y, x)
+    assert laplacian.domain.axes == (y, x)
+    assert temperature_rate.domain.axes == (y, x)
+    assert next_temperature.domain.axes == (y, x)
 
 
 def test_plate_rejects_relative_temperature_as_absolute_reading() -> None:
